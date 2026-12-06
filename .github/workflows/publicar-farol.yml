@@ -1,0 +1,21 @@
+name: Publicar Farol das Estrelas
+on:
+  push:
+    paths:
+      - .github/workflows/publicar-farol.yml
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Reunir e verificar APK
+        run: |
+          cat farol.apk.part0 farol.apk.part1 > Farol_das_Estrelas_Deitado_32bits.apk
+          echo "8d08947a274fdc9f4af61819d9f463e24f0dc4d7572f6ac865f03c927e8953dc  Farol_das_Estrelas_Deitado_32bits.apk" | sha256sum -c -
+      - name: Publicar jogo
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create farol-v1 Farol_das_Estrelas_Deitado_32bits.apk --title "Farol das Estrelas" --notes "Versão Android 32 bits, orientação horizontal."
